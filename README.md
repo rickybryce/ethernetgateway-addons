@@ -6,9 +6,17 @@ the way a BBS offered doors.
 
 | Folder | What it is |
 |---|---|
-| `hello` | Shows the `EG_*` values the gateway passes, then reads a typed line. The place to start when writing your own. |
+| `ping` | Pings a host four times from the gateway machine. A short shell script: the place to start when writing your own. |
+| `traceroute` | Shows each router on the way to a host (`traceroute` or `tracepath`; `tracert` on Windows). |
+| `portscan` | Lists the open TCP ports on a host. Needs Python 3 (standard library only). |
+| `netsweep` | Finds the hosts on a network, their names (DNS, mDNS or NetBIOS) and their common open ports. Needs Python 3 (standard library only). |
 | `guess` | Guess the number: a small game with ANSI colour that also works on a Commodore 64. |
 | `mad` | M.A.D. (Mutual Assured Destruction): a Cold War strategy simulation typed out at 600 baud. Needs Python 3 (standard library only). |
+
+The port scanner and network sweep work on private addresses only (your own
+network), so callers cannot use the gateway to scan other people's machines.
+An operator can lift that with `allow_public = yes` in the add-on's
+`settings.conf`.
 
 ## Installing
 
