@@ -303,5 +303,10 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (EOFError, KeyboardInterrupt):
-        pass
+    except (EOFError, KeyboardInterrupt, BrokenPipeError):
+        # the caller has gone: leave quietly (nothing is listening for a
+        # traceback, and the gateway's log has no use for one)
+        try:
+            sys.stdout = open(os.devnull, "w")
+        except OSError:
+            pass
